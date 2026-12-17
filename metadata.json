@@ -2,6 +2,7 @@
   "name": "raise-on-mouse-up",
   "description": "Raise Windows on mouse-button-up instead.",
   "uuid": "raise-on-mouse-up@raise",
+  "url": "https://github.com/evilparthipan/gnome-extension-raise-on-mouse-up",
   "shell-version": [
     "45",
     "46",
