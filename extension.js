@@ -45,12 +45,9 @@ export default class RaiseOnMouseUpExtension extends Extension {
     this._settings = new Gio.Settings({
       schema_id: "org.gnome.desktop.wm.preferences",
     });
+    this._extensionSettings = this.getSettings();
 
     // Backup user setting
-    this._backup = GLib.build_filenamev([
-      GLib.get_user_state_dir(),
-      `${this.uuid}.raise-on-click`,
-    ]);
     this._previous = this._loadOrSaveOriginal();
     this._settings.set_boolean("raise-on-click", false);
 
@@ -83,26 +80,22 @@ export default class RaiseOnMouseUpExtension extends Extension {
 
     // Restore user setting
     this._settings.set_boolean("raise-on-click", this._previous);
+    this._extensionSettings.reset("previous-raise-on-click");
     Gio.Settings.sync();
     this._settings = null;
-
-    if (GLib.file_test(this._backup, GLib.FileTest.EXISTS))
-      Gio.File.new_for_path(this._backup).delete(null);
+    this._extensionSettings = null;
   }
 
-
   _loadOrSaveOriginal() {
-
     // Restore settings if extension crashed earlier
-    if (GLib.file_test(this._backup, GLib.FileTest.EXISTS)) {
-      const [, bytes] = GLib.file_get_contents(this._backup);
-      return new TextDecoder().decode(bytes).trim() === "true";
-    }
+    const saved = this._extensionSettings.get_user_value(
+      "previous-raise-on-click",
+    );
+    if (saved !== null) return saved.get_boolean();
 
     // Backup
     const value = this._settings.get_boolean("raise-on-click");
-    GLib.mkdir_with_parents(GLib.get_user_state_dir(), 0o700);
-    GLib.file_set_contents(this._backup, String(value));
+    this._extensionSettings.set_boolean("previous-raise-on-click", value);
 
     return value;
   }

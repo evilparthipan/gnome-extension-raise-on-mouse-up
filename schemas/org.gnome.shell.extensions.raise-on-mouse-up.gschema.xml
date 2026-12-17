@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.raise-on-mouse-up"
+          path="/org/gnome/shell/extensions/raise-on-mouse-up/">
+    <key name="previous-raise-on-click" type="b">
+      <default>true</default>
+      <summary>Previous raise-on-click value</summary>
+      <description>
+        Stores the user's original raise-on-click setting so it can be restored
+        if the extension is disabled or the shell crashes while it is active.
+      </description>
+    </key>
+  </schema>
+</schemalist>
