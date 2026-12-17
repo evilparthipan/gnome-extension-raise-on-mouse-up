@@ -1,0 +1,14 @@
+{
+  "name": "raise-on-mouse-up",
+  "description": "Raise Windows on mouse-button-up instead.",
+  "uuid": "raise-on-mouse-up@raise",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ]
+}
