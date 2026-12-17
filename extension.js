@@ -157,6 +157,7 @@ export default class RaiseOnMouseUpExtension extends Extension {
     let actor = global.stage.get_actor_at_pos(Clutter.PickMode.ALL, x, y);
     // get window
     for (; actor; actor = actor.get_parent()) {
+      if (!(actor instanceof Meta.WindowActor)) continue;
       const window = actor.meta_window;
       if (window && RAISEABLE.has(window.get_window_type())) return window;
     }

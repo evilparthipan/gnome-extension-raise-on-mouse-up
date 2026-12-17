@@ -17,6 +17,6 @@
       "@girs/gnome-shell/extensions/global"
     ]
   },
-  "include": ["*.js"]
+  "include": ["*.js", "node_modules/@girs/gjs/dom.d.ts"]
 }
 
