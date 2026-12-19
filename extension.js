@@ -52,7 +52,8 @@ export default class RaiseOnMouseUpExtension extends Extension {
     this._settings.set_boolean("raise-on-click", false);
 
     // A drag-and-drop during a press => don't raise.
-    global.backend.get_dnd().connectObject(
+    this._dnd = global.backend.get_dnd();
+    this._dnd?.connectObject(
       "dnd-enter",
       () => {
         this._dragged = true;
@@ -73,17 +74,21 @@ export default class RaiseOnMouseUpExtension extends Extension {
     if (this._pollId) GLib.source_remove(this._pollId);
     this._pollId = 0;
 
-    // Disconnect event Listeners
-    global.backend.get_dnd().disconnectObject(this);
-    global.display.disconnectObject(this);
-    global.display.list_all_windows().forEach((w) => w.disconnectObject(this));
-
-    // Restore user setting
-    this._settings.set_boolean("raise-on-click", this._previous);
-    this._extensionSettings.reset("previous-raise-on-click");
-    Gio.Settings.sync();
-    this._settings = null;
-    this._extensionSettings = null;
+    try {
+      // Disconnect event Listeners
+      this._dnd?.disconnectObject(this);
+      global.display.disconnectObject(this);
+      global.display.list_all_windows().forEach((w) => w.disconnectObject(this));
+    } finally {
+      // Restore user setting
+      if (this._settings && this._previous !== undefined)
+        this._settings.set_boolean("raise-on-click", this._previous);
+      this._extensionSettings?.reset("previous-raise-on-click");
+      Gio.Settings.sync();
+      this._settings = null;
+      this._extensionSettings = null;
+      this._dnd = null;
+    }
   }
 
   _loadOrSaveOriginal() {

@@ -36,14 +36,6 @@ for item in metadata.json extension.js prefs.js stylesheet.css schemas locale; d
   fi
 done
 
-# Compile GSettings schemas if the extension ships any.
-if [ -d "$STAGE_DIR/schemas" ] && compgen -G "$STAGE_DIR/schemas/*.gschema.xml" >/dev/null; then
-  if command -v glib-compile-schemas >/dev/null 2>&1; then
-    glib-compile-schemas "$STAGE_DIR/schemas"
-  else
-    echo "build: warning: glib-compile-schemas not found; schemas left uncompiled" >&2
-  fi
-fi
 
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_FILE"
